@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: 1928
+  liquibase:
+    change-log: classpath:/liquibase/changelog-master.yml
