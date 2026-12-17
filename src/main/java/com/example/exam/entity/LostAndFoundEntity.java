@@ -2,7 +2,6 @@ package com.example.exam.entity;
 
 import com.example.exam.enums.LostAndFoundStatus;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;

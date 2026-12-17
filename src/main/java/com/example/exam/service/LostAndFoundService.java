@@ -3,7 +3,6 @@ package com.example.exam.service;
 import com.example.exam.dto.LostAndFoundRequestDto;
 import com.example.exam.dto.LostAndFoundResponseDto;
 import com.example.exam.entity.LostAndFoundEntity;
-import com.example.exam.entity.RoomEntity;
 import com.example.exam.enums.LostAndFoundStatus;
 import com.example.exam.exceptions.*;
 import com.example.exam.mapper.LostAndFoundMapper;
