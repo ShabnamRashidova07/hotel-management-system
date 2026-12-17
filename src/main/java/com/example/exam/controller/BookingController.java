@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -17,8 +18,8 @@ public class BookingController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void addBooking(@RequestBody BookingRequestDto bookingRequestDto) {
-        bookingService.createBooking(bookingRequestDto);
+    public BookingResponseDto addBooking(@RequestBody BookingRequestDto bookingRequestDto) {
+        return bookingService.createBooking(bookingRequestDto);
     }
 
     @GetMapping("/{bookingId}")
@@ -32,7 +33,23 @@ public class BookingController {
     }
 
     @PatchMapping("/{bookingId}/cancel")
-    public void cancelBooking(Long bookingId) {
-        bookingService.cancelBooking(bookingId);
+    public BookingResponseDto cancelBooking(@PathVariable Long bookingId) {
+        return bookingService.cancelBooking(bookingId);
+    }
+
+    @PatchMapping("/{bookingId}/check-in")
+    public BookingResponseDto checkIn(@PathVariable Long bookingId) {
+        return bookingService.checkIn(bookingId);
+    }
+
+    @PatchMapping("/{bookingId}/check-out")
+    public BookingResponseDto checkOut(@PathVariable Long bookingId) {
+        return bookingService.checkOut(bookingId);
     }
 }
+
+
+
+
+
+

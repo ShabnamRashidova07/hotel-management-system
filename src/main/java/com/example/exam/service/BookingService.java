@@ -103,7 +103,7 @@ public class BookingService {
         if (bookingEntity.getBookingStatus() == BookingStatus.CANCELLED ||
                 bookingEntity.getBookingStatus() == BookingStatus.CHECKED_OUT) {
 
-            throw new InvalidBookingException(
+            throw new InvalidBookingStatusException(
                     "Booking cannot be cancelled");
         }
 
@@ -127,7 +127,7 @@ public class BookingService {
         BookingEntity bookingEntity = findBooking(id);
 
         if (bookingEntity.getBookingStatus() != BookingStatus.BOOKED) {
-            throw new InvalidBookingException(
+            throw new InvalidBookingStatusException(
                     "Only booked bookings can be checked in");
         }
 
@@ -157,7 +157,7 @@ public class BookingService {
         BookingEntity bookingEntity = findBooking(id);
 
         if (bookingEntity.getBookingStatus() != BookingStatus.CHECKED_IN) {
-            throw new InvalidBookingException(
+            throw new InvalidBookingStatusException(
                     "Only checked in bookings can be checked out");
         }
 
