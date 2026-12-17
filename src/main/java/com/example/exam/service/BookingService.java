@@ -52,7 +52,7 @@ public class BookingService {
 
         boolean overlapping = bookingsRepository.findAll().stream()
                 .anyMatch(booking ->
-                        booking.getRoomId().equals(bookingRequestDto.getRoomId())
+                                booking.getRoomId().equals(bookingRequestDto.getRoomId())
                                 &&
                                 booking.getBookingStatus() != BookingStatus.CANCELLED
                                 &&
